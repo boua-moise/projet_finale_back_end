@@ -8,7 +8,7 @@ from app.schemas.groupe import GroupCreate, GroupOut, UserGroupAdd, UserGroupRem
 from app.schemas.taches import TaskOut
 from app.services.groupe import GroupeServices
 
-groupe_router = APIRouter(prefix="/groups", tags=["groups"])
+groupe_router = APIRouter(prefix="/groups", tags=["groups"], dependencies=[Depends(get_current_user)])
 
 
 # 1️⃣ Création d’un groupe

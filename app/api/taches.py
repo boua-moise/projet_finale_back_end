@@ -6,7 +6,7 @@ from app.services.taches import TaskServices
 from app.core.security import get_current_user
 from app.db.session import init_session
 
-taches_router = APIRouter(prefix="/tasks", tags=["Tâches"])
+taches_router = APIRouter(prefix="/tasks", tags=["Tâches"], dependencies=[Depends(get_current_user)])
 
 
 
