@@ -64,8 +64,10 @@ class GroupeServices:
             if not group:
                 raise HTTPException(status_code=404, detail="Group not found")
             
-            [el.user.username for el in group.user_groupes]
-        return {"members": [{"nom": el.user.username, "id": el.user.id} for el in group.user_groupes]}
+            response = {"members": [{"nom": el.user.username, "id": el.user.id} for el in group.user_groupes]}
+            response["creator_id"] = group.creator_id
+            
+        return response
 
     @staticmethod
     async def add_user_to_group(Session: async_sessionmaker[AsyncSession], data: UserGroupAdd) -> UserGroupe:
